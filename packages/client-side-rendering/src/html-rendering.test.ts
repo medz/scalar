@@ -254,6 +254,21 @@ describe('html-rendering', () => {
       expect(tags).not.toContain('{,')
     })
 
+    it('serializes mixed json and function configuration as valid object literal', () => {
+      const config = {
+        theme: 'kepler',
+        onLoaded: () => console.log('loaded'),
+      }
+
+      const tags = getScriptTags(config, 'https://example.com/script.js')
+
+      expect(tags).toContain('"theme": "kepler"')
+      expect(tags).toContain('"onLoaded": () => console.log("loaded")')
+      expect(tags).toContain('{\n        "theme": "kepler",')
+      expect(tags).toContain('\n        "onLoaded": () => console.log("loaded")\n      }')
+      expect(tags).not.toContain('"theme": "kepler",,')
+    })
+
     it('preserves plugins array containing functions', () => {
       const mockPlugin = () => ({
         name: 'test-plugin',

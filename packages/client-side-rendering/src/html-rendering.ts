@@ -126,11 +126,21 @@ export function getScriptTags(configuration: Record<string, unknown>, cdn?: stri
   }
 
   const jsonString = JSON.stringify(restConfig, null, 2)
-  const jsonLines = jsonString.split('\n')
-  const jsonEntries = jsonLines.length > 1 ? jsonLines.slice(1, -1).map((line) => `      ${line}`) : []
-  const functionEntries = functionProps.map((line) => `        ${line}`)
-  const allEntries = [...jsonEntries, ...functionEntries]
-  const configString = allEntries.length === 0 ? '{}' : `{\n${allEntries.join(',\n')}\n      }`
+  const indentedJsonString = jsonString
+    .split('\n')
+    .map((line, index) => (index === 0 ? line : `      ${line}`))
+    .join('\n')
+
+  let configString = indentedJsonString
+
+  if (functionProps.length > 0) {
+    if (jsonString === '{}') {
+      configString = `{\n        ${functionProps.join(',\n        ')}\n      }`
+    } else {
+      const jsonWithoutClosingBrace = indentedJsonString.split('\n').slice(0, -1).join('\n')
+      configString = `${jsonWithoutClosingBrace},\n        ${functionProps.join(',\n        ')}\n      }`
+    }
+  }
 
   return `
     <!-- Load the Script -->
