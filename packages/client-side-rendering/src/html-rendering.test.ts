@@ -279,7 +279,6 @@ describe('html-rendering', () => {
       expect(tags).toContain('name: "x-custom-extension"')
       expect(tags).toContain('component: "MockComponent"')
     })
-
   })
 
   describe('getConfiguration', () => {
