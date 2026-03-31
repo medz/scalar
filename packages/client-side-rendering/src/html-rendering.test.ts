@@ -24,6 +24,12 @@ describe('html-rendering', () => {
       expect(html).toContain('<title>Custom API Doc</title>')
     })
 
+    it('escapes HTML in page title', () => {
+      const html = renderApiReference({ config: {}, pageTitle: '<script>alert("xss")</script>' })
+      expect(html).not.toContain('<script>alert')
+      expect(html).toContain('<title>&lt;script&gt;alert("xss")&lt;/script&gt;</title>')
+    })
+
     it('includes both custom CSS and custom theme when provided', () => {
       const customCss = 'body { color: blue; }'
       const customTheme = `body {

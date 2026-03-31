@@ -3,6 +3,13 @@ import type { AnyApiReferenceConfiguration } from '@scalar/types/api-reference'
 const DEFAULT_CDN = 'https://cdn.jsdelivr.net/npm/@scalar/api-reference'
 
 /**
+ * Escape HTML special characters in user-provided strings.
+ */
+const escapeHtml = (str: string): string => {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+/**
  * Helper function to add consistent indentation to multiline strings
  * @param str The string to indent
  * @param spaces Number of spaces for each level
@@ -67,6 +74,7 @@ export function renderApiReference(
   customTheme = '',
 ): string {
   const { config: givenConfig, pageTitle, cdn } = options
+  const title = escapeHtml(pageTitle ?? 'Scalar API Reference')
 
   const unwrapped = Array.isArray(givenConfig) ? givenConfig[0] : givenConfig
   const { customCss, theme, ...rest } = (unwrapped ?? {}) as Record<string, unknown>
@@ -80,7 +88,7 @@ export function renderApiReference(
   return `<!doctype html>
 <html>
   <head>
-    <title>${pageTitle ?? 'Scalar API Reference'}</title>
+    <title>${title}</title>
     <meta charset="utf-8" />
     <meta
       name="viewport"
