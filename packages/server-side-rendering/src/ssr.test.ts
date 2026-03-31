@@ -209,8 +209,9 @@ describe('ssr', () => {
         css: '',
       })
 
-      expect(html).toContain('"onLoaded": () => console.log')
-      expect(html).not.toContain('{,')
+      expect(html).toContain('Scalar.createApiReference')
+      expect(html).toContain('{"onLoaded": () => console.log("loaded")}')
+      expect(html).not.toContain('{, "onLoaded"')
     })
   })
 

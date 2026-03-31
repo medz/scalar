@@ -125,18 +125,12 @@ export function getScriptTags(configuration: Record<string, unknown>, cdn?: stri
     }
   }
 
-  // Stringify the rest of the configuration
   const jsonString = JSON.stringify(restConfig, null, 2)
-  const configString = jsonString
-    .split('\n')
-    .map((line, index) => (index === 0 ? line : '      ' + line))
-    .join('\n')
-    .replace(/\s*}$/, '') // Remove the closing brace and any whitespace before it
-
-  const hasJsonProps = jsonString !== '{}'
-  const functionPropsString = functionProps.length
-    ? `${hasJsonProps ? ',' : ''}\n        ${functionProps.join(',\n        ')}\n      }`
-    : '}'
+  const jsonLines = jsonString.split('\n')
+  const jsonEntries = jsonLines.length > 1 ? jsonLines.slice(1, -1).map((line) => `      ${line}`) : []
+  const functionEntries = functionProps.map((line) => `        ${line}`)
+  const allEntries = [...jsonEntries, ...functionEntries]
+  const configString = allEntries.length === 0 ? '{}' : `{\n${allEntries.join(',\n')}\n      }`
 
   return `
     <!-- Load the Script -->
@@ -144,7 +138,7 @@ export function getScriptTags(configuration: Record<string, unknown>, cdn?: stri
 
     <!-- Initialize the Scalar API Reference -->
     <script type="text/javascript">
-      Scalar.createApiReference('#app', ${configString}${functionPropsString})
+      Scalar.createApiReference('#app', ${configString})
     </script>`
 }
 
