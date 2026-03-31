@@ -82,7 +82,7 @@ export function renderApiReference(
   const configuration = getConfiguration({
     ...rest,
     ...(theme ? { theme } : {}),
-    customCss,
+    ...(customCss !== undefined ? { customCss } : {}),
   } as Record<string, unknown>)
 
   return `<!doctype html>
@@ -126,13 +126,14 @@ export function getScriptTags(configuration: Record<string, unknown>, cdn?: stri
   }
 
   // Stringify the rest of the configuration
-  const configString = JSON.stringify(restConfig, null, 2)
+  const jsonString = JSON.stringify(restConfig, null, 2)
+  const configString = jsonString
     .split('\n')
     .map((line, index) => (index === 0 ? line : '      ' + line))
     .join('\n')
     .replace(/\s*}$/, '') // Remove the closing brace and any whitespace before it
 
-  const hasJsonProps = Object.keys(restConfig).length > 0
+  const hasJsonProps = jsonString !== '{}'
   const functionPropsString = functionProps.length
     ? `${hasJsonProps ? ',' : ''}\n        ${functionProps.join(',\n        ')}\n      }`
     : '}'

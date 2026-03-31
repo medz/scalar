@@ -242,6 +242,18 @@ describe('html-rendering', () => {
       expect(tags).not.toContain('{,')
     })
 
+    it('does not emit invalid leading comma when JSON properties are undefined', () => {
+      const config = {
+        customCss: undefined,
+        onLoaded: () => console.log('loaded'),
+      }
+
+      const tags = getScriptTags(config, 'https://example.com/script.js')
+
+      expect(tags).toContain('"onLoaded": () => console.log("loaded")')
+      expect(tags).not.toContain('{,')
+    })
+
     it('preserves plugins array containing functions', () => {
       const mockPlugin = () => ({
         name: 'test-plugin',
