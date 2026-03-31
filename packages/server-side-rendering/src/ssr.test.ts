@@ -56,6 +56,19 @@ describe('ssr', () => {
       expect(html).toBeTruthy()
       expect(html.length).toBeGreaterThan(0)
     })
+
+    it('renders array configuration consistently with hydration config', async () => {
+      const htmlFromObjectConfig = await renderApiReferenceToString({
+        url: 'https://example.com/openapi.json',
+      })
+      const htmlFromArrayConfig = await renderApiReferenceToString([
+        {
+          url: 'https://example.com/openapi.json',
+        },
+      ])
+
+      expect(htmlFromArrayConfig).toBe(htmlFromObjectConfig)
+    })
   })
 
   describe('generateBodyScript', () => {

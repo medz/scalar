@@ -60,7 +60,8 @@ export function generateBodyScript(configuration: AnyApiReferenceConfiguration):
  * interfere with Vue hydration.
  */
 export async function renderApiReferenceToString(configuration: AnyApiReferenceConfiguration): Promise<string> {
-  const app = createSSRApp(() => h(ApiReference, { configuration }))
+  const normalizedConfiguration = unwrapConfig(configuration)
+  const app = createSSRApp(() => h(ApiReference, { configuration: normalizedConfiguration }))
 
   return await renderToString(app)
 }
