@@ -62,6 +62,7 @@ export function generateBodyScript(configuration: AnyApiReferenceConfiguration):
 export async function renderApiReferenceToString(configuration: AnyApiReferenceConfiguration): Promise<string> {
   const normalizedConfiguration = unwrapConfig(configuration)
   const app = createSSRApp(() => h(ApiReference, { configuration: normalizedConfiguration }))
+  app.config.idPrefix = 'scalar-refs'
 
   return await renderToString(app)
 }
