@@ -1,5 +1,7 @@
 # @scalar/openapi-to-markdown
 
+## 0.4.17
+
 ## 0.4.16
 
 ## 0.4.15

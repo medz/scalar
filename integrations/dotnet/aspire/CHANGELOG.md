@@ -1,5 +1,11 @@
 # @scalar/aspire
 
+## 0.9.19
+
+### Patch Changes
+
+- [#8640](https://github.com/scalar/scalar/pull/8640): fix(aspire,aspnetcore): support mcp disabled configuration
+
 ## 0.9.18
 
 ### Patch Changes

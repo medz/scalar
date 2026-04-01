@@ -1,5 +1,7 @@
 # @scalar/fastify-api-reference
 
+## 1.50.0
+
 ## 1.49.8
 
 ## 1.49.7

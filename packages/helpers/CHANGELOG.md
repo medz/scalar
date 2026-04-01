@@ -1,5 +1,11 @@
 # @scalar/helpers
 
+## 0.4.3
+
+### Patch Changes
+
+- [#8555](https://github.com/scalar/scalar/pull/8555): feat: add getMarkdownHeadings utility
+
 ## 0.4.2
 
 ### Patch Changes

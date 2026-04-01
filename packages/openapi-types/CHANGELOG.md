@@ -1,5 +1,11 @@
 # @scalar/openapi-types
 
+## 0.7.0
+
+### Minor Changes
+
+- [#8641](https://github.com/scalar/scalar/pull/8641): remove experimental zod schema entrypoints from openapi-types
+
 ## 0.6.1
 
 ### Patch Changes

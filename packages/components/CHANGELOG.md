@@ -1,5 +1,11 @@
 # @scalar/components
 
+## 0.21.3
+
+### Patch Changes
+
+- [#8634](https://github.com/scalar/scalar/pull/8634): feat: add saving ui component
+
 ## 0.21.2
 
 ### Patch Changes
