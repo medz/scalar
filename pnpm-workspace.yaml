@@ -128,6 +128,8 @@ minimumReleaseAgeExclude:
   - undici
   - vite
   - vitest
+  # Renovate security update: hono@4.12.7
+  - hono@4.12.7
 
 onlyBuiltDependencies:
   - '@nestjs/core'
